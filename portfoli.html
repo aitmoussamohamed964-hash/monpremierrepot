@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد آيت موسى | مطور ويب مستقل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--light-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--light-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--secondary-color);
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h3::after, .footer-contact h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+            bottom: 0;
+            right: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-right: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background-color: var(--primary-color);
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .lang-toggle {
+                top: 80px;
+                left: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn" id="langToggle">EN</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">محمد <span>آيت موسى</span></div>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من أنا</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#portfolio">معرض الأعمال</a></li>
+                    <li><a href="#skills">المهارات</a></li>
+                    <li><a href="#contact">تواصل معي</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>مرحباً، أنا محمد آيت موسى</h1>
+            <p>مطور ويب مستقل متخصص في إنشاء مواقع وتطبيقات ويب حديثة ومبتكرة</p>
+            <a href="#portfolio" class="btn">شاهد أعمالي</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>من أنا</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>مطور ويب مبدع وملتزم</h3>
+                    <p>أنا محمد آيت موسى، مطور ويب مستقل مع أكثر من 5 سنوات من الخبرة في مجال تطوير الويب. شغفي يكمن في تحويل الأفكار إلى واقع رقمي ملموس عبر استخدام أحدث التقنيات وأفضل الممارسات.</p>
+                    <p>أتخصص في تطوير مواقع الويب الديناميكية، تطبيقات الويب، وتجربة المستخدم المميزة. أؤمن بأن نجاح أي مشروع رقمي يعتمد على الجمع بين التصميم الجذاب والأداء المتميز.</p>
+                    <p>عملي لا يقتصر فقط على كتابة الكود، بل extends إلى فهم احتياجات العميل وتحقيق رؤيته بشكل يتجاوز التوقعات.</p>
+                    <a href="#contact" class="btn">تواصل معي</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/300" alt="محمد آيت موسى" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتي</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>تطوير الويب</h3>
+                    <p>أقوم بتطوير مواقع ويب متكاملة باستخدام أحدث التقنيات مثل HTML5, CSS3, JavaScript، مع التركيز على الأداء والاستجابة.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>تصميم متجاوب</h3>
+                    <p>أصمم مواقع تتكيف مع جميع أحجام الشاشات والأجهزة، مما يضمن تجربة مستخدم ممتازة على الجوال والتابلت والحاسوب.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>متاجر إلكترونية</h3>
+                    <p>أطور متاجر إلكترونية متكاملة مع أنظمة الدفع الإلكتروني، وإدارة المخزون، وتجربة شراء سلسة للعملاء.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض الأعمال</h2>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250" alt="مشروع 1" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>موقع شركة تقنية</h3>
+                        <p>تصميم وتطوير موقع شركة متخصصة في الحلول التقنية</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250" alt="مشروع 2" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>متجر إلكتروني</h3>
+                        <p>تطوير متجر إلكتروني متكامل لمنتجات الأزياء</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250" alt="مشروع 3" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <h3>منصة تعليمية</h3>
+                        <p>بناء منصة للتعليم الإلكتروني مع نظام إدارة المحتوى</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>مهاراتي التقنية</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>تطوير الواجهة الأمامية</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML5 & CSS3</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>React</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>تطوير الواجهة الخلفية</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>PHP</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Node.js</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>قواعد البيانات</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>تواصل معي</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>موقعي</h3>
+                            <p>المغرب</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p>mohamed.aitmousa@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>الهاتف</h3>
+                            <p>+212 6 XX XX XX XX</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">الاسم الكامل</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">الموضوع</label>
+                            <input type="text" id="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">الرسالة</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">محمد <span>آيت موسى</span></div>
+                    <p>مطور ويب مستقل ملتزم بتحويل أفكارك إلى واقع رقمي متميز. أعمل على إنشاء حلول ويب مبتكرة تلبي احتياجاتك وتتجاوز توقعاتك.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">من أنا</a></li>
+                        <li><a href="#services">الخدمات</a></li>
+                        <li><a href="#portfolio">معرض الأعمال</a></li>
+                        <li><a href="#skills">المهارات</a></li>
+                        <li><a href="#contact">تواصل معي</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>معلومات التواصل</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> المغرب</p>
+                    <p><i class="fas fa-envelope"></i> mohamed.aitmousa@example.com</p>
+                    <p><i class="fas fa-phone"></i> +212 6 XX XX XX XX</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 محمد آيت موسى</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        let isEnglish = false;
+        
+        langToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            
+            if (isEnglish) {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                langToggle.textContent = 'AR';
+                
+                // Update content to English
+                document.querySelector('.logo').innerHTML = 'Mohamed <span>Ait Mousa</span>';
+                document.querySelector('#navLinks').innerHTML = `
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                `;
+                document.querySelector('.hero h1').textContent = "Hi, I'm Mohamed Ait Mousa";
+                document.querySelector('.hero p').textContent = "Freelance Web Developer specialized in creating modern and innovative websites and web applications";
+                document.querySelector('.hero .btn').textContent = "View My Work";
+                
+                document.querySelector('#about .section-title h2').textContent = "About Me";
+                document.querySelector('.about-text h3').textContent = "Creative and Committed Web Developer";
+                document.querySelectorAll('.about-text p')[0].textContent = "I'm Mohamed Ait Mousa, a freelance web developer with over 5 years of experience in web development. My passion lies in transforming ideas into tangible digital reality using the latest technologies and best practices.";
+                document.querySelectorAll('.about-text p')[1].textContent = "I specialize in developing dynamic websites, web applications, and exceptional user experiences. I believe that the success of any digital project depends on combining attractive design with outstanding performance.";
+                document.querySelectorAll('.about-text p')[2].textContent = "My work is not limited to just writing code, but extends to understanding client needs and realizing their vision in a way that exceeds expectations.";
+                document.querySelector('.about-text .btn').textContent = "Contact Me";
+                
+                document.querySelector('#services .section-title h2').textContent = "My Services";
+                document.querySelectorAll('.service-card h3')[0].textContent = "Web Development";
+                document.querySelectorAll('.service-card p')[0].textContent = "I develop complete websites using the latest technologies like HTML5, CSS3, JavaScript, with a focus on performance and responsiveness.";
+                document.querySelectorAll('.service-card h3')[1].textContent = "Responsive Design";
+                document.querySelectorAll('.service-card p')[1].textContent = "I design websites that adapt to all screen sizes and devices, ensuring an excellent user experience on mobile, tablet and computer.";
+                document.querySelectorAll('.service-card h3')[2].textContent = "E-commerce Stores";
+                document.querySelectorAll('.service-card p')[2].textContent = "I develop complete e-commerce stores with electronic payment systems, inventory management, and a smooth shopping experience for customers.";
+                
+                document.querySelector('#portfolio .section-title h2').textContent = "My Portfolio";
+                document.querySelectorAll('.portfolio-overlay h3')[0].textContent = "Tech Company Website";
+                document.querySelectorAll('.portfolio-overlay p')[0].textContent = "Design and development of a website for a company specialized in technical solutions";
+                document.querySelectorAll('.portfolio-overlay h3')[1].textContent = "E-commerce Store";
+                document.querySelectorAll('.portfolio-overlay p')[1].textContent = "Development of a complete e-commerce store for fashion products";
+                document.querySelectorAll('.portfolio-overlay h3')[2].textContent = "Educational Platform";
+                document.querySelectorAll('.portfolio-overlay p')[2].textContent = "Building an e-learning platform with content management system";
+                
+                document.querySelector('#skills .section-title h2').textContent = "My Technical Skills";
+                document.querySelectorAll('.skill-category h3')[0].textContent = "Frontend Development";
+                document.querySelectorAll('.skill-name span')[0].textContent = "HTML5 & CSS3";
+                document.querySelectorAll('.skill-name span')[2].textContent = "JavaScript";
+                document.querySelectorAll('.skill-name span')[4].textContent = "React";
+                document.querySelectorAll('.skill-category h3')[1].textContent = "Backend Development";
+                document.querySelectorAll('.skill-name span')[6].textContent = "PHP";
+                document.querySelectorAll('.skill-name span')[8].textContent = "Node.js";
+                document.querySelectorAll('.skill-name span')[10].textContent = "Databases";
+                
+                document.querySelector('#contact .section-title h2').textContent = "Contact Me";
+                document.querySelectorAll('.contact-item h3')[0].textContent = "My Location";
+                document.querySelectorAll('.contact-item p')[0].textContent = "Morocco";
+                document.querySelectorAll('.contact-item h3')[1].textContent = "Email";
+                document.querySelectorAll('.contact-item h3')[2].textContent = "Phone";
+                
+                document.querySelector('form label[for="name"]').textContent = "Full Name";
+                document.querySelector('form label[for="email"]').textContent = "Email Address";
+                document.querySelector('form label[for="subject"]').textContent = "Subject";
+                document.querySelector('form label[for="message"]').textContent = "Message";
+                document.querySelector('form button').textContent = "Send Message";
+                
+                document.querySelector('.footer-logo').innerHTML = 'Mohamed <span>Ait Mousa</span>';
+                document.querySelector('.footer-about p').textContent = "Freelance web developer committed to transforming your ideas into outstanding digital reality. I work on creating innovative web solutions that meet your needs and exceed your expectations.";
+                document.querySelector('.footer-links h3').textContent = "Quick Links";
+                document.querySelector('.footer-links ul').innerHTML = `
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                `;
+                document.querySelector('.footer-contact h3').textContent = "Contact Info";
+                document.querySelectorAll('.footer-contact p')[0].innerHTML = '<i class="fas fa-map-marker-alt"></i> Morocco';
+                document.querySelectorAll('.footer-contact p')[1].innerHTML = '<i class="fas fa-envelope"></i> mohamed.aitmousa@example.com';
+                document.querySelectorAll('.footer-contact p')[2].innerHTML = '<i class="fas fa-phone"></i> +212 6 XX XX XX XX';
+                document.querySelector('.copyright p').innerHTML = 'All Rights Reserved &copy; 2023 Mohamed Ait Mousa';
+                
+            } else {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                langToggle.textContent = 'EN';
+                
+                // Update content back to Arabic
+                document.querySelector('.logo').innerHTML = 'محمد <span>آيت موسى</span>';
+                document.querySelector('#navLinks').innerHTML = `
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#about">من أنا</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#portfolio">معرض الأعمال</a></li>
+                    <li><a href="#skills">المهارات</a></li>
+                    <li><a href="#contact">تواصل معي</a></li>
+                `;
+                document.querySelector('.hero h1').textContent = "مرحباً، أنا محمد آ
